@@ -42,11 +42,11 @@ console.log(getLetterGrade(65)); // This should print "Your grade is: F"
 
 **Part A:**
 
-Your response...
+In the code above, the `letter` variable is `undefined` within the **scope** of the `getLetterGrade()` function because when the value of `letter` is being modified within the `if` statements, the `let` keyword is being used. Since `let` is **block-scoped**, the changes made to `letter` can only be accessed within the scope it was declared in. 
 
 **Part B:**
 
-Your response...
+To fix this bug, I would remove all of the `let` keywords used to declare `letter` within the `if` statements. 
 
 ---
 
@@ -69,11 +69,13 @@ console.log(originalSettings.volume);
 
 **Part A:**
 
-Your response...
+When you log `originalSettings.volume` to the console, you will get `{volume: 75, brightness: 80}`. 
+
+Although `newSettings.volume` was modified and not `originalSettings.volume`, since `originalSettings` was assigned to the value of `newSettings`, both variables reference the same object as objects are **reference types**.
 
 **Part B:**
 
-Your response...
+In order to prevent `originalSettings.volume` from being affected when `newSettings.volume` is changed, I would set the value of `newSettings` to `structuredClone(originalSettings)` in line 59. This allows `newSettings` to be a true copy of `originalSettings`.
 
 **Corrected Code:**
 
@@ -110,4 +112,4 @@ Walk through what happens in the first iteration of filter:
 
 ### Response 3
 
-Your response...
+When filter is first *iterating* through `products`, the value of `product` is the first element within the `products` array. Since  `product.inStock` is equal to `true`, the **callback function** will return to `true`. Filter will then add `product` to a new array because the callback function evaluated to `true`.
